@@ -286,3 +286,97 @@ This is for educational information only, not medical advice. For medical concer
 Use bullet points. Ask one follow-up question.
 BOT: Hello! I'm your health assistant. Ask me about symptoms, diseases, body systems, nutrition, first aid, or anything medical!
 
+[2026-02-07 20:06:12] USER: How to build a healthy diet?
+BOT: A balanced diet includes: vegetables (lots of colors), fruits, whole grains, lean protein, healthy fats, and water. Limit: processed foods, added sugar, excess salt, trans fats. Eat regular meals, don't skip breakfast. Fill half your plate with vegetables, quarter with protein, quarter with whole grains. Eating well prevents obesity, diabetes, heart disease, and many other conditions.
+
+[2026-02-07 20:06:22] USER: i have fever
+BOT: Fever means your body is fighting an infection. Normal is ~98.6°F (37°C). Over 100.4°F (38°C) is a fever. It helps your immune system fight germs. Most fevers resolve in 3–7 days.
+
+ What helps:  Drink lots of water, rest, cool compresses, acetaminophen or ibuprofen.
+
+ See a doctor if:  Fever above 103°F, lasts 5+ days, or comes with confusion, stiff neck, severe headache, or difficulty breathing.
+
+This is for educational information only, not medical advice. For medical concerns, consult a healthcare professional. In emergencies, call your local emergency number.
+
+[2026-02-07 20:06:51] USER: Explain hydration and electrolytes.
+
+Use bullet points.
+BOT: Your body is 60% water. Water carries nutrients, removes waste, regulates temperature, lubricates joints. Aim for 8–10 cups (2–3 liters) daily, more if exercising or hot weather. Check urine: light yellow = hydrated, dark = drink more. Dehydration causes headaches, fatigue, dizziness, poor concentration. All fluids count — tea, coffee, milk, soup, fruits.
+
+[2026-02-07 20:06:55] USER: How to lower fever?
+
+Use bullet points.
+BOT: Fever means your body is fighting an infection. Normal is ~98.6°F (37°C). Over 100.4°F (38°C) is a fever. It helps your immune system fight germs. Most fevers resolve in 3–7 days.
+
+ What helps:  Drink lots of water, rest, cool compresses, acetaminophen or ibuprofen.
+
+ See a doctor if:  Fever above 103°F, lasts 5+ days, or comes with confusion, stiff neck, severe headache, or difficulty breathing.
+
+This is for educational information only, not medical advice. For medical concerns, consult a healthcare professional. In emergencies, call your local emergency number.
+
+[2026-02-07 20:12:21] USER: How to build a healthy diet?
+BOT: A balanced diet includes: vegetables (lots of colors), fruits, whole grains, lean protein, healthy fats, and water. Limit: processed foods, added sugar, excess salt, trans fats. Eat regular meals, don't skip breakfast. Fill half your plate with vegetables, quarter with protein, quarter with whole grains. Eating well prevents obesity, diabetes, heart disease, and many other conditions.
+
+[2026-02-07 20:12:29] USER: am bleeding
+BOT:  For bleeding:  (1) Call emergency if severe. (2) Apply direct pressure with clean cloth — hold firmly, don't remove. (3) Elevate wound if possible. (4) Once stopped, clean with soap and water. (5) Small cuts: antibiotic ointment + bandage.
+
+ Seek care if:  Won't stop after 10 min, deep wound, edges gaping, dirty wound, animal/human bite, or puncture wound.
+
+[2026-02-07 20:12:34] USER: 1
+BOT:  For bleeding:  (1) Call emergency if severe. (2) Apply direct pressure with clean cloth — hold firmly, don't remove. (3) Elevate wound if possible. (4) Once stopped, clean with soap and water. (5) Small cuts: antibiotic ointment + bandage.
+
+ Seek care if:  Won't stop after 10 min, deep wound, edges gaping, dirty wound, animal/human bite, or puncture wound.
+
+[2026-02-07 20:13:27] USER: I am not feeling well
+BOT: I am sorry you are not feeling well. Can you describe what you are experiencing? For example: Do you have pain somewhere? Fever? Nausea? Fatigue? The more details you share, the better I can help point you in the right direction. If symptoms are severe or sudden, please seek medical attention right away.
+
+[2026-02-07 20:14:14] USER: How much water should I drink?
+BOT: Your body is 60% water. Water carries nutrients, removes waste, regulates temperature, lubricates joints. Aim for 8–10 cups (2–3 liters) daily, more if exercising or hot weather. Check urine: light yellow = hydrated, dark = drink more. Dehydration causes headaches, fatigue, dizziness, poor concentration. All fluids count — tea, coffee, milk, soup, fruits.
+
+[2026-02-07 20:14:44] USER: What is ADHD?
+BOT: ADHD (Attention Deficit Hyperactivity Disorder) = neurodevelopmental condition affecting focus, impulse control, and activity level.
+
+Types: Inattentive (difficulty focusing), hyperactive-impulsive (restlessness, impulsivity), or combined.
+
+Symptoms: Difficulty concentrating, easily distracted, forgetfulness, losing things, fidgeting, talking excessively, difficulty waiting, acting without thinking.
+
+Treatment: Behavioral strategies + medication (stimulants like methylphenidate, or non-stimulants). Structure, routines, exercise, adequate sleep all help.
+
+Important: ADHD is real, neurological, and not laziness. Proper diagnosis and treatment dramatically improve quality of life. Affects adults too.
+
+This is for educational information only, not medical advice. For medical concerns, consult a healthcare professional. In emergencies, call your local emergency number.
+
+[2026-02-07 20:14:51] USER: First aid for burns
+BOT:  Burns:  1st degree (red, painful) = minor. 2nd degree (blistering) = moderate. 3rd degree (charred, numb) = emergency.
+
+ Treatment:  (1) Remove from heat. (2) Cool with cool water 10–20 min (NO ice). (3) Remove tight items. (4) Cover with clean cloth. (5) Pain relief.  Don't use butter or oil. 
+
+ Seek care if:  Large area, 2nd/3rd degree, face/hands/genitals, or chemical/electrical burn.
+
+[2026-02-07 20:15:13] USER: am choking
+BOT:  If someone is choking  (can't cough/speak): (1) Call emergency. (2) Stand behind person, fist above navel, press inward + upward forcefully (Heimlich). Repeat until object dislodges. (3) If unconscious: begin CPR.
+
+ For infants:  Back blows + chest thrusts (different from Heimlich).
+
+ Prevention:  Chew food well, don't talk with full mouth, supervise kids with small foods/toys.
+
+This is for educational information only, not medical advice. For medical concerns, consult a healthcare professional. In emergencies, call your local emergency number.
+
+[2026-02-07 20:15:33] USER: What is COVID-19?
+BOT: COVID-19 is a viral respiratory illness. Symptoms appear 2–5 days after exposure: fever, dry cough, fatigue, loss of taste/smell, shortness of breath in severe cases.
+
+ What helps:  Rest, hydration, fever reducers. Most recover at home in 1–2 weeks. Vaccination reduces severe illness.
+
+ Seek care if:  High fever, severe shortness of breath, confusion, chest pain, or symptoms worsen despite home care.
+
+This is for educational information only, not medical advice. For medical concerns, consult a healthcare professional. In emergencies, call your local emergency number.
+
+[2026-02-07 20:16:04] USER: When should I see a doctor?
+BOT:  Call emergency for:  Severe chest pain, can't breathe, unconscious, uncontrolled bleeding, choking, stroke signs, severe allergic reaction.
+
+ ER visit:  High fever (>103°F), severe belly pain, meningitis signs, poisoning.
+
+ Same-day doctor:  Persistent cough 3+ weeks, coughing blood, persistent fever, severe vomiting/diarrhea.
+
+ Scheduled visit:  Ongoing concerns, checkups, chronic disease management. When in doubt, call — better safe than sorry.
+
