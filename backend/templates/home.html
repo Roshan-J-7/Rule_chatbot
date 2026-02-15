@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F8FF;
+            color: #003b6f;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .greeting {
+            color: #6b7280;
+            font-size: 18px;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #003b6f;
+            text-align: center;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, #4A90E2 0%, #5BA3E8 100%);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(74, 144, 226, 0.3);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 90px;
+        }
+
+        .hero-text {
+            color: white;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            background: #003b6f;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 59, 111, 0.3);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #003b6f;
+            text-align: center;
+        }
+
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 50px;
+            justify-content: center;
+        }
+
+        .chip {
+            background: #86C5D8;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, background 0.2s;
+            font-weight: 500;
+        }
+
+        .chip:hover {
+            transform: scale(1.05);
+            background: #6bb5cf;
+        }
+
+        .quick-help {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .help-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 2px solid #86C5D8;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .help-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(134, 197, 216, 0.3);
+        }
+
+        .help-icon {
+            width: 80px;
+            height: 80px;
+            background: #F0F8FF;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 15px;
+            color: #4A90E2;
+        }
+
+        .help-title {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #003b6f;
+        }
+
+        .help-description {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: 100%;
+            }
+            .main-title {
+                font-size: 32px;
+            }
+            .quick-help {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="greeting">Good <span id="timeOfDay">Morning</span>, Welcome</div>
+        <h1 class="main-title">How Are You Today?</h1>
+
+        <div class="hero-card">
+            <div class="hero-content">
+                <div class="hero-image">
+                    🩺
+                </div>
+                <div class="hero-text">
+                    Not feeling well?<br>
+                    I can help you understand your health
+                </div>
+            </div>
+        </div>
+
+        <a href="/chatbot" class="cta-button">
+            <i class="fas fa-clipboard-list"></i>
+            Start Symptom Assessment
+        </a>
+
+        <h2 class="section-title">You can ask like this</h2>
+        <div class="chips-container">
+            <button class="chip" onclick="askQuestion('I have fever')">I have fever</button>
+            <button class="chip" onclick="askQuestion('My head hurts')">My head hurts</button>
+            <button class="chip" onclick="askQuestion('Coughing')">Coughing</button>
+            <button class="chip" onclick="askQuestion('Stomach pain')">Stomach pain</button>
+            <button class="chip" onclick="askQuestion('I\'m feeling very tired from morning')">I'm feeling very tired from morning</button>
+        </div>
+
+        <h2 class="section-title">Quick Help</h2>
+        <div class="quick-help">
+            <div class="help-card" onclick="navigateToEmergency()">
+                <div class="help-icon">🚨</div>
+                <div class="help-title">Emergency</div>
+                <div class="help-description">Get immediate help during serious health situations.</div>
+            </div>
+            <div class="help-card" onclick="navigateToMedications()">
+                <div class="help-icon">💊</div>
+                <div class="help-title">Medications</div>
+                <div class="help-description">Reminder: take half Paracetamol tablet after dinner today</div>
+            </div>
+            <div class="help-card" onclick="navigateToHistory()">
+                <div class="help-icon">📋</div>
+                <div class="help-title">Previous Consultations</div>
+                <div class="help-description">Review your recent health assessments and advice.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set time of day greeting
+        function setGreeting() {
+            const hour = new Date().getHours();
+            const timeOfDaySpan = document.getElementById('timeOfDay');
+            
+            if (hour < 12) {
+                timeOfDaySpan.textContent = 'Morning';
+            } else if (hour < 18) {
+                timeOfDaySpan.textContent = 'Afternoon';
+            } else {
+                timeOfDaySpan.textContent = 'Evening';
+            }
+        }
+
+        // Handle quick question chips
+        function askQuestion(question) {
+            sessionStorage.setItem('initialQuestion', question);
+            window.location.href = '/chatbot';
+        }
+
+        // Navigate to emergency
+        function navigateToEmergency() {
+            sessionStorage.setItem('initialQuestion', 'emergency contacts');
+            window.location.href = '/chatbot';
+        }
+
+        // Navigate to medications
+        function navigateToMedications() {
+            sessionStorage.setItem('initialQuestion', 'tell me about common medications');
+            window.location.href = '/chatbot';
+        }
+
+        // Navigate to history
+        function navigateToHistory() {
+            alert('History feature will be available soon!');
+        }
+
+        // Initialize
+        setGreeting();
+    </script>
+</body>
+</html>

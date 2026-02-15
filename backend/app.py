@@ -42,12 +42,8 @@ def get_analytics_data():
     }
 
 @app.route('/')
-def intro():
-    return render_template('intro.html')
-
-@app.route('/dashboard')
-def dashboard():
-    return render_template('index.html')
+def home():
+    return render_template('home.html')
 
 @app.route('/chatbot')
 def chatbot_page():

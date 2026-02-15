@@ -9,16 +9,16 @@
 	<style>
 		* { margin: 0; padding: 0; box-sizing: border-box; }
 		:root {
-			--bg: #f4f5f7;
+			--bg: #F0F8FF;
 			--surface: #ffffff;
-			--surface-soft: #f8f9fa;
-			--text: #111827;
-			--muted: #6b7280;
-			--border: #e5e7eb;
-			--accent: #111827;
-			--accent-soft: rgba(17, 24, 39, 0.08);
-			--shadow: rgba(0, 0, 0, 0.06);
-			--chip: #f3f4f6;
+			--surface-soft: #86C5D8;
+			--text: #003b6f;
+			--muted: #003b6f;
+			--border: #86C5D8;
+			--accent: #003b6f;
+			--accent-soft: rgba(134, 197, 216, 0.3);
+			--shadow: rgba(0, 59, 111, 0.1);
+			--chip: #86C5D8;
 			--green: #22c55e;
 			--red-soft: #fef2f2;
 			--red-border: #fecaca;
@@ -64,6 +64,25 @@
 			background: var(--surface);
 			border-bottom: 1px solid var(--border);
 			flex-shrink: 0;
+		}
+
+		.sidebar-toggle {
+			width: 38px;
+			height: 38px;
+			border-radius: 8px;
+			border: 1px solid var(--border);
+			background: var(--surface-soft);
+			color: var(--text);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: all 0.15s;
+			margin-right: 12px;
+		}
+
+		.sidebar-toggle:hover {
+			background: var(--chip);
 		}
 
 		.brand {
@@ -136,7 +155,7 @@
 		/* ── 3-Column Layout ── */
 		.layout {
 			display: grid;
-			grid-template-columns: 260px minmax(0, 1fr) 260px;
+			grid-template-columns: auto minmax(0, 1fr) 260px;
 			gap: 0;
 			flex: 1;
 			min-height: 0;
@@ -149,6 +168,14 @@
 			display: flex;
 			flex-direction: column;
 			overflow: hidden;
+			width: 260px;
+			transition: width 0.3s ease, opacity 0.3s ease;
+		}
+
+		.sidebar-left.hidden {
+			width: 0;
+			opacity: 0;
+			border: none;
 		}
 
 		.sidebar-section {
@@ -537,20 +564,22 @@
 <body>
 	<div class="app">
 		<header class="topbar">
-			<div class="brand">
-				<div class="brand-icon"><i class="fas fa-stethoscope"></i></div>
-				<div>
-					<h1>Medical Chatbot</h1>
-					<p>173 topics — symptoms, diseases, clinical, wellness</p>
+			<div style="display: flex; align-items: center;">
+				<button id="sidebar-toggle" class="sidebar-toggle" title="Toggle sidebar"><i class="fas fa-bars"></i></button>
+				<div class="brand">
+					<div class="brand-icon"><i class="fas fa-stethoscope"></i></div>
+					<div>
+						<h1>Medical Chatbot</h1>
+						<p>173 topics — symptoms, diseases, clinical, wellness</p>
+					</div>
 				</div>
 			</div>
 			<div class="topbar-actions">
 				<button id="theme-toggle" class="icon-btn" title="Toggle theme"><i class="fas fa-moon"></i></button>
-				<a class="primary-link" href="/dashboard"><i class="fas fa-arrow-left"></i> Dashboard</a>
 			</div>
 		</header>
 
-		<div class="layout">
+	<div class="layout">
 			<!-- Left Sidebar: Topics -->
 			<aside class="sidebar-left">
 				<div class="sidebar-section">
@@ -618,18 +647,6 @@
 
 			<!-- Center: Chat -->
 			<main class="chat-center">
-				<div class="chat-header">
-					<div class="status">
-						<span class="status-dot"></span>
-						Medical Assistant — Online
-					</div>
-					<div class="mode-toggles">
-						<label><input type="checkbox" id="mode-detailed"> Detailed</label>
-						<label><input type="checkbox" id="mode-bullets"> Bullets</label>
-						<label><input type="checkbox" id="mode-followup"> Follow-up</label>
-					</div>
-				</div>
-
 				<div class="chat-window" id="chat-window">
 					<div class="message bot">
 						<div class="bubble">Hello! I can help with symptoms, diseases, body systems, medications, nutrition, mental health, first aid, and clinical questions. Ask anything in your own words.</div>
@@ -683,12 +700,7 @@
 					</div>
 				</div>
 
-				<div class="right-card">
-					<div class="right-card-title">Quick Navigation</div>
-					<div style="display:grid;gap:0.35rem;">
-						<a class="tool-btn" href="/dashboard"><i class="fas fa-gauge"></i> Dashboard</a>
-					</div>
-				</div>
+
 
 				<div class="right-card">
 					<div class="right-card-title">How to use</div>
@@ -757,14 +769,14 @@
 			let prompt = raw.trim();
 			if (!prompt) return '';
 
-			const detailed = document.getElementById('mode-detailed').checked;
-			const bullets = document.getElementById('mode-bullets').checked;
-			const followup = document.getElementById('mode-followup').checked;
+			const detailedEl = document.getElementById('mode-detailed');
+			const bulletsEl = document.getElementById('mode-bullets');
+			const followupEl = document.getElementById('mode-followup');
 
 			const hints = [];
-			if (detailed) hints.push('Give a detailed answer.');
-			if (bullets) hints.push('Use bullet points.');
-			if (followup) hints.push('Ask one follow-up question.');
+			if (detailedEl && detailedEl.checked) hints.push('Give a detailed answer.');
+			if (bulletsEl && bulletsEl.checked) hints.push('Use bullet points.');
+			if (followupEl && followupEl.checked) hints.push('Ask one follow-up question.');
 
 			if (hints.length) {
 				prompt += `\n\n${hints.join(' ')}`;
@@ -874,10 +886,27 @@
 
 		topicSearch.addEventListener('input', (e) => filterTopics(e.target.value));
 
+		// Sidebar toggle
+		const sidebarToggle = document.getElementById('sidebar-toggle');
+		const sidebarLeft = document.querySelector('.sidebar-left');
+		sidebarToggle.addEventListener('click', () => {
+			sidebarLeft.classList.toggle('hidden');
+		});
+
 		bindPromptButtons('.chip');
 		bindPromptButtons('.topic-btn', true);
 
 		initTheme();
+
+		// Check for initial question from home page
+		const initialQuestion = sessionStorage.getItem('initialQuestion');
+		if (initialQuestion) {
+			sessionStorage.removeItem('initialQuestion');
+			chatInput.value = initialQuestion;
+			setTimeout(() => {
+				sendMessage();
+			}, 500);
+		}
 	</script>
 </body>
 </html>
